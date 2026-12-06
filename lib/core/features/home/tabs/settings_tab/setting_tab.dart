@@ -1,6 +1,6 @@
 import 'package:eldersafe_app/core/features/home/tabs/settings_tab/widgets/privacy_note.dart';
 import 'package:eldersafe_app/core/features/home/tabs/settings_tab/widgets/setting_toggle_row.dart';
-import 'package:eldersafe_app/core/providers/fall_provider.dart';
+import 'package:eldersafe_app/core/services/alarm_player.dart';
 import 'package:eldersafe_app/core/utils/app_colors.dart';
 import 'package:eldersafe_app/core/utils/app_routes.dart';
 import 'package:eldersafe_app/core/utils/app_styles.dart';
@@ -106,29 +106,39 @@ class _SettingsTabState extends State<SettingsTab> {
         ),
         const SizedBox(height: 24),
 
-        // وضع العرض
-        const Text('وضع العرض', style: AppStyles.sectionTitle),
+        // الصوت (الجزء الجديد)
+        const Text('الصوت', style: AppStyles.sectionTitle),
         const SizedBox(height: 12),
         CustomElevatedButton(
-          text: 'محاكاة إنذار سقوط',
-          backgroundColor: AppColors.redColor,
-          icon: const Icon(Icons.play_arrow, color: AppColors.whiteColor),
-                    onPressed: () => context.read<FallProvider>().simulateFall(),
+          text: 'اختبار صوت الإنذار',
+          backgroundColor: AppColors.whiteColor,
+          borderColor: AppColors.lineColor,
+          textStyle: AppStyles.button.copyWith(color: AppColors.primaryColor),
+          icon: const Icon(Icons.volume_up, color: AppColors.primaryColor),
+          onPressed: () async {
+            final messenger = ScaffoldMessenger.of(context);
+            final ok = await context.read<AlarmPlayer>().playTest();
+            messenger.showSnackBar(
+              SnackBar(
+                content: Text(
+                  ok
+                      ? 'لو سمعت الصوت يبقى الإنذار جاهز. ولو لأ، تأكد إن الموبايل مش على صامت.'
+                      : 'المتصفح منع الصوت. حاول تدوس تاني.',
+                ),
+              ),
+            );
+          },
         ),
-        const SizedBox(height: 16),
-        const Text(
-          'نموذج أولي للعرض · البيانات تجريبية',
-          style: AppStyles.small,
-        ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 24),
+
+        // تسجيل الخروج
         CustomElevatedButton(
           text: 'تسجيل الخروج',
           backgroundColor: AppColors.whiteColor,
           borderColor: AppColors.lineColor,
           textStyle: AppStyles.button.copyWith(color: AppColors.redDarkColor),
           icon: const Icon(Icons.logout, color: AppColors.redDarkColor),
-         onPressed: () {
-            context.read<FallProvider>().reset();
+          onPressed: () {
             Navigator.pushNamedAndRemoveUntil(
               context,
               AppRoutes.loginRoutename,

@@ -72,7 +72,7 @@ class _AlertOverlayState extends State<AlertOverlay> {
 
     return Listener(
       behavior: HitTestBehavior.translucent,
-      onPointerDown: (_) => _onTouch(),
+      onPointerUp: (_) => _onTouch(),
       child: Column(
         children: [
           if (incident != null)
