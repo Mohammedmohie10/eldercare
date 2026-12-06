@@ -1,10 +1,7 @@
-import 'package:eldersafe_app/core/features/home/tabs/home_tab/widgets/room_card.dart';
 import 'package:eldersafe_app/core/features/home/tabs/home_tab/widgets/status_card.dart';
-import 'package:eldersafe_app/core/features/rooms/models/room.dart';
 import 'package:eldersafe_app/core/models/activity_info.dart';
 import 'package:eldersafe_app/core/models/timeline_entry.dart';
 import 'package:eldersafe_app/core/providers/monitor_provider.dart';
-import 'package:eldersafe_app/core/utils/app_routes.dart';
 import 'package:eldersafe_app/core/utils/app_styles.dart';
 import 'package:eldersafe_app/core/utils/time_format.dart';
 import 'package:eldersafe_app/core/widgets/data_state_card.dart';
@@ -16,28 +13,6 @@ import 'package:provider/provider.dart';
 
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
-
-  // بيانات شكلية: مفيش غرف في الباك اند
-  static const _rooms = [
-    Room(
-      name: 'غرفة المعيشة',
-      status: 'جلوس',
-      since: 'من 40 دقيقة',
-      icon: Icons.event_seat_outlined,
-    ),
-    Room(
-      name: 'غرفة النوم',
-      status: 'لا يوجد أحد',
-      icon: Icons.remove_circle_outline,
-    ),
-    Room(
-      name: 'الحمّام',
-      status: 'غير متصل',
-      since: 'من 20 دقيقة',
-      icon: Icons.wifi_off,
-      isOnline: false,
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -58,31 +33,7 @@ class HomeTab extends StatelessWidget {
 
         // الكارت الرئيسي: تحميل / خطأ / الحالة
         _statusArea(context, monitor),
-        const SizedBox(height: 24),
-
-        // الغرف (شكلية)
-        SectionHeader(
-          title: 'الغرف',
-          actionLabel: 'إضافة غرفة',
-          actionIcon: Icons.add,
-          onTap: () {
-            Navigator.pushNamed(context, AppRoutes.addRoomRoutename);
-          },
-        ),
-        const SizedBox(height: 8),
-        for (final room in _rooms) ...[
-          RoomCard(
-            room: room,
-            onTap: () {
-              Navigator.pushNamed(
-                context,
-                AppRoutes.roomDetailsRoutename,
-                arguments: room,
-              );
-            },
-          ),
-          const SizedBox(height: 10),
-        ],
+        const SizedBox(height: 10),
 
         // آخر الأحداث (حقيقية)
         if (monitor.status == LoadStatus.ready) ..._events(monitor),

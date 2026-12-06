@@ -10,11 +10,12 @@ import 'package:eldersafe_app/core/features/rooms/screens/add_room_screen.dart';
 import 'package:eldersafe_app/core/features/rooms/screens/rooms_details_screen.dart';
 import 'package:eldersafe_app/core/providers/fall_provider.dart';
 import 'package:eldersafe_app/core/providers/monitor_provider.dart';
+import 'package:eldersafe_app/core/services/alarm_player.dart';
 import 'package:eldersafe_app/core/services/api_client.dart';
 import 'package:eldersafe_app/core/services/realtime_service.dart';
 import 'package:eldersafe_app/core/utils/app_routes.dart';
 import 'package:eldersafe_app/core/utils/app_theme.dart';
-import 'package:eldersafe_app/core/widgets/fall_alert_listener.dart';
+import 'package:eldersafe_app/core/widgets/alert_overlay.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -25,6 +26,10 @@ void main() {
     MultiProvider(
            providers: [
         Provider<ApiClient>(create: (_) => ApiClient()),
+                Provider<AlarmPlayer>(
+          create: (_) => AlarmPlayer(),
+          dispose: (_, player) => player.dispose(),
+        ),
         // اتصال Socket.IO الوحيد في التطبيق. بيتفتح مرة واحدة هنا.
         Provider<RealtimeService>(
           create: (_) =>
@@ -62,8 +67,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       navigatorKey: AppRoutes.navigatorKey,
       theme: AppTheme.lightTheme,
-      builder: (context, child) =>
-          FallAlertListener(child: child ?? const SizedBox.shrink()),
+                builder: (context, child) =>
+          AlertOverlay(child: child ?? const SizedBox.shrink()),
       routes: {
         AppRoutes.loginRoutename: (context) => const LoginScreen(),
         AppRoutes.registerRoutename: (context) => const RegisterScreen(),
