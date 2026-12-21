@@ -64,6 +64,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: "ElderCare",
       debugShowCheckedModeBanner: false,
       navigatorKey: AppRoutes.navigatorKey,
       theme: AppTheme.lightTheme,
